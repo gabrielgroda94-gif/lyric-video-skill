@@ -4,9 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       lyric_text:
-        description: "Teks lirik/judul untuk tes render"
+        description: "Teks lirik atau judul untuk video"
         required: false
-        default: "This Heart Its Yours - Lyric Preview"
+        default: "This Heart Its Yours"
+
+permissions:
+  contents: write
 
 jobs:
   render:
@@ -15,7 +18,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Install FFmpeg & Fonts
+      - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core
@@ -27,8 +30,6 @@ jobs:
             echo "file=This Heart Its Yours.mp3" >> "$GITHUB_OUTPUT"
           elif [ -f "public/This Heart Its Yours.mp3" ]; then
             echo "file=public/This Heart Its Yours.mp3" >> "$GITHUB_OUTPUT"
-          elif [ -f "public/lagu.mp3" ]; then
-            echo "file=public/lagu.mp3" >> "$GITHUB_OUTPUT"
           elif [ -f "lagu.mp3" ]; then
             echo "file=lagu.mp3" >> "$GITHUB_OUTPUT"
           else
@@ -57,4 +58,12 @@ jobs:
           name: lyric-video-output
           path: out/lyric-video.mp4
           if-no-files-found: error
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: lyric-latest
+          name: Lyric Video Latest
+          files: out/lyric-video.mp4
+          make_latest: true
           
