@@ -6,7 +6,7 @@ on:
       lyric_text:
         description: "Teks lirik/judul untuk tes render"
         required: false
-        default: "Still Waiting - Lyric Preview"
+        default: "This Heart Its Yours - Lyric Preview"
 
 jobs:
   render:
@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg & Fonts
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core
@@ -23,12 +23,16 @@ jobs:
       - name: Locate audio file
         id: audio
         run: |
-          if [ -f "public/lagu.mp3" ]; then
+          if [ -f "This Heart Its Yours.mp3" ]; then
+            echo "file=This Heart Its Yours.mp3" >> "$GITHUB_OUTPUT"
+          elif [ -f "public/This Heart Its Yours.mp3" ]; then
+            echo "file=public/This Heart Its Yours.mp3" >> "$GITHUB_OUTPUT"
+          elif [ -f "public/lagu.mp3" ]; then
             echo "file=public/lagu.mp3" >> "$GITHUB_OUTPUT"
           elif [ -f "lagu.mp3" ]; then
             echo "file=lagu.mp3" >> "$GITHUB_OUTPUT"
           else
-            echo "ERROR: File lagu.mp3 tidak ditemukan di root maupun public/."
+            echo "ERROR: File audio MP3 tidak ditemukan."
             exit 1
           fi
 
