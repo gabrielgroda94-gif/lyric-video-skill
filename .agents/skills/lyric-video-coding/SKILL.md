@@ -1,21 +1,19 @@
-
 ---
 name: lyric-video-coding
-description: Panduan membuat proyek, sinkronisasi lirik, dan kode video lirik berbasis kode (termasuk nuansa reggae/thumbnail) untuk alur render di luar HP.
+description: Generate vertical 9:16 lyric videos from MP3 audio, optional cover artwork, and SRT/ASS captions using FFmpeg.
 ---
 
-# Tujuan
-Menyusun struktur proyek video lirik berbasis kode yang rapi, terpisah antara data lirik dan komponen animasi, serta siap di-render di CI/cloud/PC.
+# Lyric Video Coding Skill
 
-# Aturan Wajib
-1. Selalu konfirmasi atau tetapkan sebelum menulis kode: durasi lagu, format lirik (.lrc, .srt, atau JSON), rasio (9:16 atau 16:9), dan FPS (30 atau 60).
-2. Pisahkan file data lirik/timestamp dari komponen animasi teks dan latar visual.
-3. Jaga gaya visual tetap konsisten (misalnya palet warna hangat, tipografi yang mudah dibaca di layar kecil, dan area aman teks/safe area).
-4. Jangan mengandalkan rendering video berat di memori lokal HP; siapkan skrip/konfigurasi untuk dijalankan di luar perangkat Android.
+## Inputs
+- Audio file: `This Heart Its Yours.mp3` (or user-specified MP3)
+- Optional background image: `cover.jpg` / `cover.png` (1080x1920 recommended)
+- Optional synced lyrics: `lyrics.srt` or `lyrics.ass`
+- Output: `out/lyric-video.mp4` (H.264 + AAC, 1080x1920, 30fps)
 
-# Format Output
-- Pohon folder singkat.
-- Contoh struktur data lirik/timing.
-- Kode utama animasi/renderer.
-- Catatan singkat cara menjalankan build di luar HP.
-- 
+## Rules
+1. Always output `yuv420p` so mobile galleries and Shorts/Reels/TikTok play it cleanly.
+2. Use `-shortest` so video duration matches the audio track.
+3. Escape subtitle paths properly when using FFmpeg `subtitles` or `ass` filters.
+4. Prefer `lyrics.ass` when styling/position control is needed; fall back to `drawtext` only for static title cards.
+5. 
